@@ -1,0 +1,59 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.5.0
+Date: 2026-11-30
+
+FIXED STARTUP ISSUE
+- Reported runtime popup: "mathRender is not defined".
+- Root cause: mathRender was scoped inside the IIFE in src/enhancements-3.2.js, while src/curriculum-ui-3.4.9.js called bare mathRender(tree) from a different classic-script scope.
+- Fix: export window.mathRender, guard MathJax availability, and change curriculum UI consumers to window.mathRender?.(tree).
+- Dedicated startup regression smoke test: PASS.
+
+AI WEB SEARCH
+- OpenAI Responses API: tools=[{type:web_search}], tool_choice=required for explicit web research.
+- Gemini Interactions API: tools=[{type:google_search}]; citation annotations parsed from model_output steps.
+- Gemini GenerateContent fallback: google_search tool and groundingMetadata parser.
+- URL citations validated as HTTP(S), de-duplicated and rendered as clickable links.
+- Web search is explicit in the Research tab; optional persistent switch for AI exam/outline generation defaults OFF.
+- No live API key was supplied or used in this development environment.
+
+AUTOMATED TESTS
+Command: npm run test:all
+Result: PASS – 15/15 test groups.
+1. Shuffle/source-library UI: PASS
+2. Native DOCX shuffle / MathType, OMML, OLE and drawing preservation: PASS
+3. True/False scoring: PASS
+4. Seven-subject curriculum and eight-subject dataset: PASS
+5. Gemini API contract: PASS
+6. Markdown / LaTeX / Word formatting: PASS
+7. Assessment DOCX workflow: PASS
+8. Bank import schema: PASS
+9. Matrix UI and bidirectional linkage: PASS
+10. Workspace save queue: PASS
+11. Bundled curriculum / user-only backup: PASS
+12. Full app restart + original/shuffled exam library: PASS
+13. V3.5.0 curriculum/UI and Math preservation: PASS
+14. OpenAI/Gemini web-search citation parsing: PASS
+15. Startup renderer regression: PASS
+
+JAVASCRIPT SYNTAX
+- node --check for all src/*.js: PASS
+- node --check for all tests/*.js: PASS
+- node --check for all tools/*.js: PASS
+
+DATA / PACKAGING METADATA
+- Desktop package version: 3.5.0
+- App ID: vn.mathexampro.desktop (preserved)
+- NSIS deleteAppDataOnUninstall: false
+- Math seed: 149 lessons, 73 YCCĐ groups; SHA-256 f48e62f273b192c6384a72fcdc68e6009a9960ee42fff7bf71d8a687fd717e2e (unchanged from source V3.4.9)
+- Seven non-Math subjects: 621 TOC items, 494 YCCĐ groups, 1,829 requirement statements.
+- App schema: 1.4.1; subject structure: 1.8.1.
+
+NOT YET VERIFIED IN THIS ENVIRONMENT
+- No Windows NSIS EXE was built; this run environment is not Windows and has no Windows signing/build verification.
+- No Electron GUI launch/relaunch was performed on the user's Windows machine.
+- The web-search request contract/parser was tested offline; live OpenAI/Gemini calls with the user's API key, model access, billing and quota were not tested.
+- Word desktop rendering and real MathType/Equation verification remain Windows acceptance tests.
+
+RELEASE STATUS
+- V3.5.0 source package and Windows full-installer script prepared.
+- Run BUILD_FULL_INSTALLER_3_5_0.bat on Windows to create release/Phan_Mem_Tao_Ma_Tran_Pro_V3.5.0_Full_Setup.exe.
+- Do not claim Windows installer or live API acceptance until those steps are actually completed.

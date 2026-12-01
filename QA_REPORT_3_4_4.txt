@@ -1,0 +1,57 @@
+PHAN MEM TAO MA TRAN PRO – DESKTOP V.3.4.4
+QA REPORT – 29/11/2026
+
+AUTOMATED TESTS: PASS
+- node --check src/main.js
+- node --check src/app.js
+- node --check src/enhancements-3.2.js
+- npm run test:all: PASS (7 test groups)
+  1. shuffle-native
+  2. true-false-scoring
+  3. subject-curriculum
+  4. Gemini API contract
+  5. Markdown / LaTeX / OMML formatting
+  6. assessment DOCX workflow
+  7. bank import schema and guarded DOCX conversion
+
+IMPORT TEMPLATE SOURCE VERIFICATION: PASS
+- The supplied MAU_IMPORT_NGAN_HANG_CAU_HOI(7).docx is byte-for-byte identical to assets/MAU_IMPORT_NGAN_HANG_CAU_HOI.docx.
+- SHA-256: 6c20f3d4143942e7e1124150fca59d18bc0fd7ea92448b0e01756fb04b8c194c
+- The DOCX contains a 12-column table in the exact order: STT, Mã câu, Khối, Chương, Bài học, Dạng câu, Mức độ, Nội dung câu hỏi, Đáp án TN, Lời giải TL, Điểm, Ghi chú.
+- New canonical codes: TN4, ĐS, TLN, TL, GC, SX. Legacy aliases TNĐS, TNTLN, TNGC, TNSX remain readable.
+
+CURRICULUM DATASET 1.4.1
+- 637 user-supplied TOC/topic/lesson entries in seven non-Math subjects.
+- 407 YCCĐ groups containing 1,633 requirement statements.
+- 39 subject-specific competency components with abbreviation codes across eight subjects.
+- 175 competency-code suggestions are marked low-confidence and require teacher review.
+- Mapping states: 165 proposed links needing teacher review; 95 candidate links needing review; 119 unmapped groups; 28 cross-cutting groups needing review.
+- The 73 Math YCCĐ groups and 149 Math lessons remain in the existing seed. Updated 7-subject imports explicitly filter out Math from lessons, YCCĐ, competencies, catalog rows and secondary-reference cleanup.
+- Teacher approvals/custom fields are preserved when matching IDs are refreshed.
+
+SOURCE PROVENANCE
+- Original user source files are preserved in assets/source-originals/ (10 files).
+- Official YCCĐ program documents are separate from the user-provided combined textbook TOC. Do not treat a TOC title as an official YCCĐ.
+
+CODE CHANGES / SAFETY
+- Import preview uses 12 columns, supports editing, and validates before commit.
+- Blank question codes are generated as TYPE-GRADE-ROMAN-LESSON-SEQ, e.g. TN4-6-I-1-001. Duplicate checks are case-insensitive.
+- Chapter-level import inherits Grade/Chapter from the selected chapter and reads Lesson from the file; lesson-level import inherits Grade/Chapter/Lesson from the selected lesson.
+- TF answer requires four Đ/S marks; note stores per-question or cumulative scoring. Essay marking rubric is retained in Ghi chú.
+- DOCX conversion to question bank verifies output file before committing bank rows.
+
+NOT VERIFIED IN THIS ENVIRONMENT
+- Electron desktop runtime, Windows NSIS EXE build/install and Windows GUI workflow.
+- DOCX produced by the desktop runtime opened in Microsoft Word; Equation/MathType editability after render.
+- Real Gemini/OpenAI API calls using the user's private API credentials.
+- End-to-end opening of Word from the packaged Windows application.
+
+ACCEPTANCE CHECKLIST ON WINDOWS
+1. Run BUILD_UPDATE_EXE_3_4_4.bat; require the included tests and NSIS build to complete successfully.
+2. Install and verify the title badge displays V.3.4.4.
+3. Back up current workspace before importing assets/subject-curriculum.json.
+4. Confirm Math lessons/YCCĐ/competencies and existing user-created matrices/questions remain unchanged.
+5. Confirm the seven new subjects, their TOC/YCCĐ, and the data-integrity report.
+6. Import the 12-column template globally, from a Chapter node and from a Lesson node; edit preview; test generated and manual IDs.
+7. Test TN4, ĐS per-question, ĐS cumulative, TL rubric notes, images and LaTeX.
+8. Convert an exam DOCX to the bank; confirm the DOCX exists, opens/shows in the output folder, and that the bank is committed only after file verification.

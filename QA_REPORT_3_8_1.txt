@@ -1,0 +1,55 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.8.1
+Date: 2026-11-30
+
+SOURCE / RELEASE
+- Base source: V.3.8.0.
+- Package: V.3.8.1 (full cumulative Windows source; installer not built in this environment).
+- App ID: vn.mathexampro.desktop; schema 1.4.1; subject structure 1.8.5.
+- Eight subjects, grades 6–9; 32 subject-grade catalog records.
+
+DATA INTEGRITY
+- Seven non-Math subjects: 636 TOC lesson rows; 494 YCCĐ groups; 1,813 requirement statements.
+- Math seed: 149 lessons; 73 YCCĐ groups; 272 requirement statements.
+- Aggregate: 785 lessons, 567 YCCĐ groups, 2,085 requirement statements.
+- Math seed SHA-256 unchanged: f7d2f4c86cde541e1c0ac5792a1091fd9d551f70c232c3adb6f9e052c5a0946e.
+- All 494 non-Math YCCĐ rows have topicNo and unitNo.
+- English: four consolidated bilingual skills per grade (16 groups total, 46 requirements).
+- Technology Grade 9: 27 KNTT TOC rows across four separate books/modules, with 5/7/8/7 lessons; two formal chapter nodes only in Food Processing.
+
+AUTOMATED TESTS
+Command: npm run test:all
+Result: PASS – 23/23 groups.
+1. Shuffle UI/source-library tree.
+2. Native DOCX shuffle/equation preservation contract.
+3. True/False scoring.
+4. Eight-subject curriculum parser/data integrity.
+5. Gemini API request contract (offline; no private live key).
+6. Markdown/LaTeX/SVG/DOCX formatting.
+7. Assessment DOCX workflow.
+8. Question-bank import schema.
+9. Matrix linkage UI.
+10. Workspace save queue.
+11. Bundled curriculum/user-only backup.
+12. App restart/source and shuffled exam library smoke.
+13. Curriculum/UI/AI regression.
+14. OpenAI/Gemini web-search and citation parser.
+15. Startup regression.
+16. Curriculum tree/linkage regression.
+17. Native subject selector.
+18. Exact Math teacher-directed mappings.
+19. Sign in with ChatGPT OAuth contract (not live OAuth).
+20. Subject picker regression.
+21. Folder icons/tree connectors.
+22. V.3.8.0 curriculum/import/linkage regression.
+23. V.3.8.1 Math recovery, semester TOC, English bilingual groups, Tin topic numbering, Technology 9 books, exam selector, matrix selection/workflow, bank selection and CRUD regression.
+
+Additional command: npm run test:381 – PASS.
+Syntax: node --check for src/*.js, tests/*.js and tools/*.js – PASS.
+ZIP integrity: unzip -t – PASS.
+
+RELEASE LIMITATIONS / NOT CLAIMED
+- No Windows NSIS EXE was built or launched in this Linux source-authoring environment.
+- No direct Windows upgrade-install/AppData migration test was performed.
+- No live Gemini/OpenAI private API request or ChatGPT OAuth session was used.
+- No Microsoft Word desktop acceptance test for MathType/OLE/OMML/drawings was performed.
+- New links for other subjects remain candidates requiring subject-teacher approval; automated counts are not approval evidence.

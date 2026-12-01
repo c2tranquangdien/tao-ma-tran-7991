@@ -1,0 +1,53 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.8.0
+Date: 2026-11-30
+
+SOURCE / DATA
+- Base: user-uploaded V.3.7.0 source ZIP.
+- App ID: vn.mathexampro.desktop; schema 1.4.1; subject structure 1.8.4.
+- Scope: eight THCS subjects, grades 6–9; 32 subject-grade catalog records.
+- Non-Math catalog: 621 lessons, 494 YCCD groups, 1,813 complete requirement statements.
+- Math seed: 149 lessons, 73 YCCD groups, 272 requirements; SHA-256 unchanged: f7d2f4c86cde541e1c0ac5792a1091fd9d551f70c232c3adb6f9e052c5a0946e.
+- Combined inventory: 770 lessons, 567 YCCD groups, 2,085 requirements.
+- Includes four teacher-provided import DOCX templates (YCCD, program TOC, bank mode 1, bank mode 2).
+
+AUTOMATED TESTS
+Command: npm run test:all
+Result: PASS – 22/22 test groups.
+1. Shuffle UI/source library: PASS
+2. Native DOCX shuffle / MathType, OMML, OLE and drawing contract: PASS (automated fixture, not live Word acceptance)
+3. True/False scoring: PASS
+4. Eight-subject curriculum parser/data: PASS (621/494/1,813)
+5. Gemini API request contract: PASS (no private live API key used)
+6. Markdown / LaTeX / SVG / DOCX format pipeline: PASS
+7. Assessment DOCX workflow: PASS
+8. Bank import schema: PASS (both 12-column layouts)
+9. Matrix linkage UI: PASS
+10. Workspace save queue: PASS
+11. Bundled curriculum / user-only backup: PASS
+12. App restart / source-shuffled exam library: PASS (smoke fixture)
+13. V3.4.9 curriculum, UI and AI regression: PASS
+14. OpenAI/Gemini web search and citation parser: PASS
+15. Startup / renderer regression: PASS
+16. Curriculum tree and bidirectional-linkage rules: PASS
+17. Static 8-subject selector and page synchronization: PASS
+18. Exact teacher-directed Math mapping preservation: PASS
+19. ChatGPT OAuth/PKCE request contract: PASS (not live OAuth)
+20. Subject-selector regression/accessibility: PASS
+21. Folder icons and parent-child tree connectors: PASS
+22. V3.8.0 import/YCCD serial numbering/TOC hierarchy/bank resolver: PASS
+
+JAVASCRIPT SYNTAX
+- node --check for all src/*.js, tests/*.js, tools/*.js: PASS.
+
+DATA INTEGRITY
+- Math seed byte-identical to V3.7.0 manifest; no Math requirement wording changed.
+- Non-Math subject curriculum version and catalog structure retained; English line-wrap fragments merged without text deletion.
+- 298 non-Math lessons remain without direct YCCD link; 108 YCCD groups have no current lesson/chapter/program-topic reference; 8 headings lack YCCD reference.
+- Non-Math linkage recommendations remain review-only; no inferred relations promoted to teacher-approved.
+- Four import templates bundled and checked; all expected 6/5/12/12 columns.
+
+NOT VERIFIED HERE
+- No Windows NSIS EXE built or launched in this Linux source-authoring session.
+- No live Gemini/OpenAI API, ChatGPT OAuth or Gemini OAuth tested with private credentials.
+- No Word desktop test for real MathType/OLE/equation drawing rendering.
+- Gemini OAuth add-in is not implemented; Gemini Web button opens website only. The unified four-mode AI auth selector requested by the teacher is also pending; current auth controls remain separate. See DATA_GAP_REPORT_3_8_0.md.

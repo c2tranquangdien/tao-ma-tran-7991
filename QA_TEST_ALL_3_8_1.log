@@ -1,0 +1,119 @@
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:all
+> npm run test:shuffle-ui && npm run test:shuffle && npm run test:scoring && npm run test:subjects && npm run test:gemini && npm run test:format && npm run test:assessment-docx && npm run test:bank-import && npm run test:matrix-ui && npm run test:savequeue && npm run test:bundle && npm run test:refresh && npm run test:349 && npm run test:web-search && npm run test:startup && npm run test:curriculum360 && npm run test:subject-select && npm run test:math-mapping && npm run test:siwc && npm run test:subject-picker-regression && npm run test:tree-connectors && npm run test:380 && npm run test:381
+
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:shuffle-ui
+> node tests/shuffle-library-ui-smoke.js
+
+Shuffle/source-library/tree UI smoke test: PASS
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:shuffle
+> node tests/shuffle-native-smoke.js
+
+PASS: 6 phần giữ nguyên thứ tự; câu được trộn [2,1] trong từng phần; đáp án giữ sau đề; OMML, MathType/OLE, drawing và mã đề được xử lý đúng.
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:scoring
+> node tests/true-false-scoring-smoke.js
+
+True/False scoring smoke test: PASS (cumulative rubric, validation, legacy migration)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:subjects
+> node tests/subject-curriculum-smoke.js
+
+Subject curriculum smoke test: PASS (636 TOC items; 494 YCCD groups; 1813 requirement statements; all seven subjects have code suggestions and per-requirement level proposals; links remain reviewable)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:gemini
+> node tests/gemini-api-contract-smoke.js
+
+Gemini API contract smoke test: PASS (official model IDs, configurable thinking speed, current Interactions schema, fallback, no 429 retry)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:format
+> node tests/ai-docx-format-smoke.js
+
+AI/Markdown/LaTeX-to-Word formatting smoke test: PASS
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:assessment-docx
+> node tests/assessment-docx-workflow-smoke.js
+
+Assessment/Word/bank import workflow smoke test: PASS
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:bank-import
+> node tests/bank-import-schema-smoke.js
+
+Bank import schema smoke test: PASS (12 columns, canonical codes, legacy aliases, context inheritance, unique auto codes, TF scoring and guarded DOCX conversion)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:matrix-ui
+> node tests/matrix-linkage-ui-smoke.js
+
+matrix-linkage-ui-smoke: PASS (direct chapter/lesson click targets, tree coverage stats, bidirectional relation, unlink persistence, subject-filtered quick selectors)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:savequeue
+> node tests/workspace-save-queue-smoke.js
+
+workspace-save-queue-smoke: PASS (single in-flight write, latest snapshot coalescing, close flush)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:bundle
+> node tests/bundled-curriculum-user-backup-smoke.js
+
+Bundled curriculum + user-data backup smoke test: PASS (636 non-Math TOC records, 494 seven-subject YCCD groups, separate Math seed 73 groups, 8 subjects, user-only backup, restore merge, teacher-approved links preserved)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:refresh
+> node tests/app-restart-and-exam-library-smoke.js
+
+App restart + original/shuffled exam library smoke test: PASS
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:349
+> node tests/subject-curriculum-349-smoke.js
+
+V3.8.1 curriculum/UI/AI regression test: PASS (8 subjects, Math seed limited to four teacher-directed mapping changes, 7 source-specific YCCD trees, chapter/lesson candidates, subject-first selectors, flexible editing, Roman TOC, SVG/table pipeline)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:web-search
+> node tests/ai-web-search-smoke.js
+
+AI web-search smoke test: PASS (OpenAI/Gemini tools, citation parsing/rendering, DOCX source links, URL allowlist and duplicate suppression)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:startup
+> node tests/startup-smoke.js
+
+Startup regression smoke test: PASS (global MathJax renderer, safe optional render calls, script order, app version)
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:curriculum360
+> node tests/curriculum-tree-linkage-360-smoke.js
+
+V3.8.1 curriculum UI/linkage regression smoke test: PASS
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:subject-select
+> node tests/subject-selector-370-smoke.js
+
+PASS – subject selectors: native 8-subject menus, named labels, persistent selection, cross-page sync and full-width workspace.
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:math-mapping
+> node tests/math-mapping-directives-370-smoke.js
+
+PASS: exact Math topic/unit/lesson directives, obsolete links archived and removed, saved matrix migration, bidirectional mappings, idempotent migration, no unrelated Math changes
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:siwc
+> node tests/chatgpt-siwc-contract-370-smoke.js
+
+PASS – SIWC contract: PKCE loopback, scope-gated plan usage, identity-only safe state, no Office credentials/cookies.
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:subject-picker-regression
+> node tests/subject-picker-regression-370-smoke.js
+
+PASS – native subject selectors: eight named options, repair of blank legacy subject names, accessible selection and cross-page synchronization.
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:tree-connectors
+> node tests/tree-connectors-370-smoke.js
+
+PASS – folder icons and parent/child connector lines across curriculum, YCCD, matrix and question-bank trees.
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:380
+> node tests/v380-curriculum-import-smoke.js
+
+PASS v3.8.1 curriculum/import/linkage/bank regression checks
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:381
+> node tests/v381-regression-smoke.js
+
+PASS v3.8.1 targeted recovery, semester, bilingual YCCD, matrix workflow, exam sync, CN9 modules and bank CRUD regression checks

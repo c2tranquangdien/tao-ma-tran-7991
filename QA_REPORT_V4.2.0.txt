@@ -1,0 +1,55 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V4.2.0
+===========================================
+Build target: Desktop V.4.2.0
+Base: V.4.1.0 cumulative
+App ID: vn.mathexampro.desktop
+
+AUTOMATED TESTS
+---------------
+npm run test:all: PASS (27/27 test groups)
+Node.js syntax: PASS (50/50 JS files across src/tests/tools)
+HTML IDs: 268; duplicate IDs: 0
+Package version: 4.2.0
+Renderer APP_VERSION: 4.2.0
+
+NEW STUDENT REFRESH FEATURE
+---------------------------
+- Refresh buttons appear at the top and bottom of the active student exam screen.
+- Current rendered answers are collected before refresh.
+- Student session is synchronously flushed to the workspace/SQLite before renderer reload.
+- Same session ID, student identity, exam, answers, answer HTML, temporary drafts, attachments,
+  startedAt, endAt and attempt counter remain unchanged.
+- Refresh does not call startExam, add to studentAttemptCounters, reset the deadline, or submit the exam.
+- On reload, the app returns to the student portal and resumes the same active session.
+- If the deadline elapsed during refresh/app restart, the existing attempt is auto-submitted by the timer.
+- If synchronous persistence fails, renderer reload is cancelled and the student receives an error.
+
+OTHER STUDENT FEATURES INCLUDED IN THE V4.2.0 WORKTREE
+------------------------------------------------------
+- Offline-bundled MathJax rendering.
+- Rich HTML fallback for option content so placeholder-only optionHtml does not hide options.
+- Teacher-configurable feedback modes: immediate, after-submit, score-only.
+- Rich short-answer/essay editors, formula insertion, table insertion by row/column and image upload.
+- Per-question temporary answer saving and answer navigator; final submit locks the attempt.
+- Debounced typing saves and synchronous flush on submit/page hide.
+
+DATA / RELEASE INVARIANTS
+-------------------------
+- 8 THCS subjects and grades 6–9.
+- Math seed SHA-256 unchanged:
+  f7d2f4c86cde541e1c0ac5792a1091fd9d551f70c232c3adb6f9e052c5a0946e
+- NSIS deleteAppDataOnUninstall remains false.
+- User data and SQLite path are preserved by appId.
+
+NOT YET ACCEPTED ON WINDOWS
+---------------------------
+- Windows NSIS installer build/install/upgrade has not been run in this Linux environment.
+- Microsoft Word/MathType/OLE, printing/PDF and actual camera/device behavior need Windows testing.
+- Student portal is a local desktop/SQLite workflow, not a cloud or multi-device exam service.
+- The three teacher DOCX samples mentioned for conversion testing have not appeared in the current
+  conversation attachments; their parser compatibility has not been tested yet.
+
+BUILD
+-----
+Run BUILD_FULL_INSTALLER_4_2_0.bat on Windows with Node.js 22 x64 and Internet access.
+The script runs install, syntax checks, all 27 test groups, then Electron Builder/NSIS.

@@ -1,0 +1,24 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.4.1.0
+Date: 2026-12-01
+
+AUTOMATED REGRESSION
+- npm run test:all: PASS, 26/26 groups.
+- node --check over src/tests/tools JavaScript: PASS.
+- Targeted tests: Math YCCD display; shared exam library tree and path aliases; filename collision handling; preservation of original and onlineQuestionItems; rich-text editing; part/question operations; teacher preview/tryout; Word Equation/table/image parser hooks.
+- User data and 8-subject curriculum invariants preserved by regression checks.
+- Math seed SHA-256 expected: f7d2f4c86cde541e1c0ac5792a1091fd9d551f70c232c3adb6f9e052c5a0946e.
+
+OOXML SAMPLE PARSER CHECK
+- MAU_IMPORT_NGAN_HANG_CAU_HOI.docx: parsed 1 table.
+- MAU_IMPORT_YCCD.docx: parsed 1 table.
+- DE_MAU_KIEM_TRA.docx: parsed 72 Word OMML equation nodes and 7 tables.
+- Sample files did not include MathType OLE or embedded picture assets. MathType must be tested using a teacher-provided file with Word/MathType installed.
+
+NOT ACCEPTED YET
+- Windows NSIS EXE not produced/launched in this Linux environment.
+- Windows upgrade with the real AppData SQLite database not executed.
+- Live ChatGPT/OAuth/API, Microsoft Word/MathType, print/PDF, camera/media, and multi-device web runtime not accepted.
+- Student portal remains local desktop/SQLite; cloud exam requires a dedicated backend and security acceptance.
+
+IMPORTANT
+This QA report does not claim 100% conversion of proprietary MathType/OLE objects. The source DOCX is preserved and an embedded preview is rendered when present; unsupported OLE remains identifiable rather than being silently discarded.

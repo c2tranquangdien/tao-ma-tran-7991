@@ -1,0 +1,43 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.4.6
+Date: 2026-11-29
+
+AUTOMATED TESTS
+1. shuffle-native-smoke.js: PASS
+2. true-false-scoring-smoke.js: PASS
+3. subject-curriculum-smoke.js: PASS (637 TOC items; 407 non-Math YCCD groups; 1,633 requirement statements; 8 competency dictionaries)
+4. gemini-api-contract-smoke.js: PASS
+5. ai-docx-format-smoke.js: PASS
+6. assessment-docx-workflow-smoke.js: PASS
+7. bank-import-schema-smoke.js: PASS
+8. matrix-linkage-ui-smoke.js: PASS
+9. workspace-save-queue-smoke.js: PASS
+10. bundled-curriculum-user-backup-smoke.js: PASS
+
+Additional JavaScript syntax checks: PASS.
+
+BUNDLED DATA VERIFIED
+- assets/subject-curriculum.json: version 1.4.1; 32 subject-grade catalog records; 637 TOC records; 480 YCCD groups total including 73 Math groups; 407 non-Math groups.
+- assets/seed-data.json: Math baseline 149 lessons and 73 YCCD groups.
+- package.json electron-builder files includes assets/**/*.
+
+BACKUP CONTRACT VERIFIED BY UNIT TEST
+- Export schema: math-exam-pro-user-data-only v1.
+- System curriculum seed rows are excluded from user backup.
+- Seed-row teacher-approved/user overrides are serialized as delta overrides.
+- User-created curriculum records and teacher-created matrices/bank/exams/outlines/configuration are included.
+- Restore merges into current system curriculum and preserves bundled seed data.
+- API keys are not serialized in JSON; they remain in Electron safeStorage.
+
+FULL INSTALLER CONFIGURATION VERIFIED
+- version 3.4.6.
+- appId vn.mathexampro.desktop unchanged.
+- assets/**/* included by electron-builder.
+- NSIS installer; deleteAppDataOnUninstall=false.
+- artifact name Phan_Mem_Tao_Ma_Tran_Pro_V3.4.6_Full_Setup.exe.
+
+NOT YET VERIFIED ON WINDOWS
+- Electron application launch after installation.
+- Actual NSIS EXE build and in-place update over an installed V.3.4.5.
+- Real Word document open/visual inspection.
+
+Conclusion: source and automated test suite pass. This is not yet a Windows installation acceptance test; run BUILD_FULL_INSTALLER_3_4_6.bat on Windows.

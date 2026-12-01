@@ -1,0 +1,42 @@
+PHAN MEM TAO MA TRAN PRO - QA REPORT V.3.4.5
+Ngay: 29/11/2026
+
+KET QUA KIEM THU TU DONG (9/9 NHOM PASS)
+1. Shuffle native / ma de: PASS
+2. Cham diem dung-sai: PASS
+3. Curriculum data 8 mon: PASS (637 muc luc cua 7 mon moi; 407 nhom YCCD; 1.633 bieu hien YCCD)
+4. Gemini API contract: PASS (model ID, thinking speed, Interactions schema, fallback, error handling)
+5. Markdown / LaTeX / Word format: PASS
+6. Assessment DOCX workflow: PASS
+7. Bank import schema: PASS (12 cot, ma dang cau chuan, aliases cu, ke thua context, unique auto code, scoring note)
+8. Matrix linkage UI: PASS (click target Chuong/Bai, coverage stats, bidirectional relation, unlink persistence, subject-filtered saved-matrix selector)
+9. Workspace save queue: PASS (one inflight write, latest snapshot coalescing, close flush)
+
+NODE SYNTAX CHECK
+- node --check src/*.js: PASS
+- node --check tests/*.js: PASS
+- node --check tools/*.js: PASS
+
+RELEASE METADATA
+- package.json version: 3.4.5
+- UI label: V.3.4.5
+- appId: vn.mathexampro.desktop (preserved)
+- NSIS deleteAppDataOnUninstall: false
+- Subject curriculum updatedForDesktop: 3.4.5
+- Installer build mode: full cumulative NSIS package; no intermediate version required.
+
+KIEM TOAN LIEN KET SEED - 8 MON x 4 KHOI
+- 282 chapters; 166 chapters are fully covered by child lessons that each have at least one source/suggested YCCD relation; 84 partial; 32 without any relation.
+- 786 lessons; 483 currently have a source/seed relation awaiting teacher review; 297 have up to 3 suggested YCCD candidates; 6 have no scored suggestion.
+- 480 YCCD groups; 356 have source/seed relations; 124 remain unlinked.
+- 883 relation rows awaiting teacher review.
+- Teacher-approved links in the packaged seed baseline: 0. Existing/source associations and algorithmic candidates are not promoted to official links.
+
+LIMITATIONS / NOT YET VERIFIED
+- This environment does not include Electron / electron-builder installed for a Windows runtime build. The actual NSIS EXE was not built here.
+- Electron app was not launched on Windows; Word DOCX files were not opened in Microsoft Word in this environment.
+- The seed linkage audit is not teacher validation. The app displays candidates and missing items for educator review; it never fabricates official mappings.
+- Gemini/OpenAI live key calls were not run using the user's private API keys.
+
+CONCLUSION
+All 9 automated smoke-test groups and JavaScript syntax checks pass. This is the full source package V.3.4.5 with a Windows build script, not a prebuilt, Windows-verified EXE installer.

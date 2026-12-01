@@ -1,0 +1,43 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.9.0
+Ngay kiem tra: 2026-12-01
+
+1. PHAM VI
+- Nâng cấp cộng dồn từ Desktop V.3.8.1.
+- 8 môn THCS, khối 6–9.
+- Bổ sung luồng phát hành đề giáo viên và phân hệ học sinh (desktop/local workspace).
+
+2. KET QUA TU DONG
+- npm run test:all: PASS, 24/24 nhóm.
+- npm run test:online: PASS (được gọi trong test:all).
+- node --check: PASS, 43 tệp JavaScript trong src/tests/tools.
+- Kiểm tra HTML: 235 ID, 0 ID trùng; đủ các vùng giao diện chính.
+- Kiểm tra backup migration: PASS; 8 môn, 4 ma trận, 5 đề, 15 user lessons, 145 user YCCĐ.
+- 5/5 đề hiện có được đặt deliveryMode=none; không tự phát hành trong migration.
+- Kiểm tra seed Toán: PASS; SHA-256 f7d2f4c86cde541e1c0ac5792a1091fd9d551f70c232c3adb6f9e052c5a0946e.
+- Kiểm tra subject curriculum: PASS; SHA-256 738d8498fbfdc127130c5f0e18f751c7415f46293b984b7030e70be44e7d7485.
+
+3. CAC HANH VI DA DUOC KIEM THU
+- 8 môn, 5 loại đề; thời lượng mặc định 90/15/120 phút và đọc thời gian đề gốc.
+- Mặc định Không thi; giới hạn lượt, hạn làm, trộn câu, trộn đáp án, trộn phần.
+- Đảo thứ tự lựa chọn giữ đúng nội dung đáp án.
+- Chấm trắc nghiệm, trả lời ngắn, đúng/sai theo tỉ lệ và lũy kế.
+- Tự luận cần chuyển đổi sang lựa chọn A–D hoặc trả lời ngắn trên bản online riêng.
+- Lưu cấu hình phát hành, kết quả và bộ đếm lượt vào backup/restore.
+- Kiểm tra đường dẫn thư mục ngân hàng đề chống path traversal.
+
+4. CHUA NGHIEM THU TRONG MOI TRUONG WINDOWS
+- Chưa tạo EXE NSIS trong môi trường hiện tại; không có node_modules/Windows runtime tại đây.
+- Chưa cài và chạy GUI trực tiếp trên Windows.
+- Chưa thực hiện nâng cấp trực tiếp trên máy đang có dữ liệu production; cần test với bản sao lưu trước.
+- Chưa xác minh API/OAuth thật, Microsoft Word/MathType và media với toàn bộ đề thực tế.
+- Cần chạy BUILD_FULL_INSTALLER_3_9_0.bat trên Windows có Node.js 22 và Internet để build; script sẽ dừng nếu bất kỳ test nào lỗi.
+
+5. GIOI HAN SU DUNG
+- Student portal V.3.9.0 chạy cục bộ trong cùng workspace/SQLite; không phải website công cộng.
+- Biểu mẫu Trường/Lớp/Họ tên hiện là nhận diện làm bài, chưa phải xác thực tài khoản.
+- Một workspace desktop không phải hệ thống thi đồng thời đa thiết bị.
+- Muốn mở web cần backend, xác thực, phân quyền, cơ sở dữ liệu đa người dùng, chấm điểm server-side, lưu trữ media và kiểm thử bảo mật/tải.
+
+KET LUAN
+- Source + test suite: PASS theo các kiểm tra đã chạy trong container.
+- Windows installer/runtime: PENDING; không tuyên bố đã build hoặc nghiệm thu.

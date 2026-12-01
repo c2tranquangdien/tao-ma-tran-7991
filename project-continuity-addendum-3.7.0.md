@@ -1,0 +1,13 @@
+# Project continuity addendum – Desktop V.3.7.0
+
+1. Current desktop source is V.3.7.0. Plugin version is independent and must be updated after this release with project memory and skill refresh.
+2. Mục lục and YCCĐ subject pickers use eight static fallback subject options plus native visible `<select>` controls (no custom JavaScript menu dependency). They must never depend solely on late SQLite subject rows. Selection synchronizes both screens and global current subject.
+3. Root/nested tree connectors are applied across curriculum, YCCĐ, matrix and bank trees. Preserve full-width workspace layout.
+4. Math seed is not edited. Runtime migration `math-mapping-directives-2026-11-30-v4` updates exactly four teacher-directed YCCĐ groups: G6 Bài 1; G7 Bài 2–3; G7 Bài 4; G9 Bài 2–3. It also updates matching saved matrix rows and bidirectional lesson relations. Previous non-explicit associations inside those four groups are archived as superseded; other Math YCCDs remain untouched.
+5. Suspected fragmented Math topic labels elsewhere (G7 and G8/G9) are not automatically normalized; see `reports/MATH_TEACHER_REVIEW_3_7_0.md` and seek teacher approval before changing.
+6. Seven-subject curriculum mapping remains source-backed proposal status: 323/621 lessons have candidates; 298 stay unclassified; 386/494 YCCĐ groups have lesson/chapter links; 108 remain unmapped; 119/127 chapters have candidate YCCĐ relations. Do not call this teacher-approved mapping.
+7. SIWC flow: persist stable host ID before OAuth, browser loopback PKCE, `dynamic_agent_client` only first registration, re-use issued client ID later. Use token response granted scopes; ChatGPT plan requires `chatgpt.tokens.use.direct`. User can choose Continue with Google at OpenAI login if the ChatGPT account is linked to Google. Identity permission and plan-usage permission remain separate. Never extract Office cookies/password/sessions.
+8. SIWC streaming must receive `response.completed`; handle `response.incomplete`, `response.failed` and interrupted stream as failures.
+9. Build scripts and release docs must be versioned. After every desktop release, store source ZIP, README, QA report, mapping audit and project memory under `/Projects/Phan_Mem_Tao_Ma_Tran_Pro/Desktop_Releases`; update the existing private plugin's skills/references to the exact new desktop version and read back the plugin source.
+10. Compatibility: appId `vn.mathexampro.desktop`; app schema 1.4.1; subject structure 1.8.4; retain SQLite, userData, API key safeStorage and teacher records.
+11. Automated checks 21/21 smoke groups PASS and JS syntax PASS. Windows, live OAuth/API, Word/MathType acceptance remains pending; never imply EXE built in Linux.

@@ -1,0 +1,5 @@
+
+> cong-cu-toan-pro-thcs-desktop@3.8.1 test:381
+> node tests/v381-regression-smoke.js
+
+PASS v3.8.1 targeted recovery, semester, bilingual YCCD, matrix workflow, exam sync, CN9 modules and bank CRUD regression checks

@@ -1,0 +1,71 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.6.0
+Date: 2026-11-30
+
+SCOPE
+- Baseline: Desktop V.3.5.0.
+- UI: full-width TOC/YCCD workspaces, subject selectors, hierarchy connector lines.
+- Subject-specific curriculum candidate relations and chapter links across 7 non-Math subjects.
+- Explicit Math mappings provided by teacher for 4 YCCD groups only.
+- Retained OpenAI/Gemini Web Search integration from V.3.5.0.
+
+AUTOMATED TESTS
+Command: npm run test:all
+Result: PASS – 16/16 test groups.
+1. Shuffle/source library/tree UI: PASS
+2. Native DOCX shuffle / OMML / MathType preservation: PASS
+3. True/False scoring: PASS
+4. Eight-subject curriculum dataset: PASS (621 TOC; 494 YCCD; 1,829 requirements)
+5. Gemini API contract: PASS
+6. AI Markdown/LaTeX/DOCX formatting: PASS
+7. Assessment DOCX workflow: PASS
+8. Bank import schema: PASS
+9. Matrix UI / bidirectional linkage: PASS
+10. Workspace save queue: PASS
+11. Bundled curriculum / user-only backup: PASS
+12. App restart / exam source library: PASS
+13. V3.4.9 curriculum regression: PASS
+14. OpenAI/Gemini web search and citation parsing: PASS
+15. Startup renderer regression (`mathRender`): PASS
+16. V3.6.0 curriculum UI/linkage: PASS
+
+SYNTAX
+Command: find src tests tools -name '*.js' -print0 | xargs -0 -n1 node --check
+Result: PASS – no JavaScript syntax errors.
+
+DATA VALIDATION
+- 8 subjects and 621 non-Math TOC lessons retained.
+- 494 non-Math YCCD groups / 1,829 statements retained.
+- 0 lessonLinks point to a missing lesson ID or a lesson of a different subject/grade.
+- 0 chapterLinks point to a non-existent chapter within the same subject/grade.
+- 7-subject candidates: 323/621 lessons have at least one candidate; 298 lessons remain unclassified.
+- 386/494 YCCD groups have lesson/chapter links; 108 remain unlinked/unclassified.
+- 119/127 chapters have at least one YCCD relation candidate; 8 chapters do not.
+- All links outside Math remain candidate-needs-review; no mass teacher approval.
+
+MATH TEACHER-DIRECTED MAPPINGS
+Only the four named groups are changed:
+- Grade 6 `yccd-g6-1`: Bài 1, Bài 3.
+- Grade 7 `yccd-g7-20`: Bài 2, Bài 3.
+- Grade 7 `yccd-g7-seed-001`: Bài 1, Bài 4.
+- Grade 9 `yccd-g9-56`: Bài 1, Bài 2, Bài 3.
+Math seed change is intentional; other Math YCCD records/lessons are preserved in comparison with V3.5.0.
+
+BOOK-SERIES SOURCE
+- Current non-Math TOC metadata: mainly Kết nối tri thức với cuộc sống; English: Global Success.
+- No separate CTST TOC package was supplied in this source revision; no relabeling/merging of CTST into KNTT.
+- The TOC source currently lacks printed-book page locators (`officialPagesProvided:false`).
+
+LIMITATIONS / NOT VERIFIED
+- No Windows NSIS build or install-over-existing test performed in this Linux environment.
+- No Windows GUI visual verification performed here.
+- No Word/MathType office desktop rendering test performed.
+- No live OpenAI/Gemini API call with the teacher's private API keys performed.
+- 7-subject relations are algorithmic/source-based candidates and require teacher review; Literature/English cross-cutting candidates do not mean every skill requirement is tested in every lesson.
+- No independent nationwide expert teacher panel reviewed these relations.
+
+RELEASE
+- Desktop: 3.6.0 full cumulative installer source.
+- App ID: vn.mathexampro.desktop.
+- NSIS `deleteAppDataOnUninstall`: false.
+- Build script: BUILD_FULL_INSTALLER_3_6_0.bat.
+- Expected output: release/Phan_Mem_Tao_Ma_Tran_Pro_V3.6.0_Full_Setup.exe.

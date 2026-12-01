@@ -1,0 +1,53 @@
+PHAN MEM TAO MA TRAN PRO – DESKTOP V.4.0.0
+QA REPORT
+Date: 2026-12-01
+
+AUTOMATED CHECKS
+[PASS] npm run test:all – 25/25 test groups passed.
+[PASS] node --check on all JavaScript files under src/, tests/, tools/.
+[PASS] Immutable Math seed SHA-256:
+       f7d2f4c86cde541e1c0ac5792a1091fd9d551f70c232c3adb6f9e052c5a0946e
+[PASS] Curriculum source data: 32 subject-grade catalog entries; 636 non-Math TOC rows; 494 non-Math YCCD groups; 1,813 requirement statements.
+[PASS] Math seed: 149 lessons; 73 YCCD groups; 272 requirements.
+[PASS] User backup migration snapshot: 8 subjects; 4 matrices; 5 saved exams; 15 user lessons; 145 user YCCD groups.
+[NOTE] In the uploaded backup itself, `bank` contains 0 questions and `studentResults` is empty. This describes the supplied backup file only; it does not prove the live desktop database has no bank/results. Export a fresh backup from the live Windows application if it contains additional data.
+[PASS] Existing exam publication defaults remain mode 'none'.
+[PASS] V4 smoke test covers AI fallback, collision-safe DOCX workflow, YCCĐ export across all grades 6–9 for the selected subject, curriculum export, custom assessment tree, bank generation, rich online editing, teacher tryout, student review permissions and HTML IDs.
+
+TEST GROUPS (high-level)
+1. Shuffle library UI
+2. Shuffle core
+3. True/false cumulative scoring
+4. Subject curriculum and competencies
+5. Gemini API contract
+6. AI/Markdown/LaTeX Word formatting
+7. Assessment DOCX workflow
+8. Question bank import schema
+9. Matrix linkage UI
+10. Workspace write queue
+11. Bundled curriculum/user backup
+12. App restart and exam library
+13. V3.8.1 curriculum/UI/AI regression
+14. AI web search and citations
+15. Startup/rendering regression
+16. Curriculum tree/linkage
+17. Subject selection
+18. Math mapping directives
+19. ChatGPT SIWC contract
+20. Subject picker regression
+21. Tree connectors
+22. V3.8.0 curriculum import regression
+23. V3.8.1 targeted regression
+24. Teacher/student publishing portal
+25. V4.0.0 features
+
+NOT RUN / MANUAL ACCEPTANCE REQUIRED
+- Windows NSIS EXE build/install/launch and direct upgrade with real user AppData.
+- Real ChatGPT plan OAuth/SIWC, OpenAI API key, Gemini API key and live web fallback on the user's network.
+- Microsoft Word/MathType OLE interoperability and formula rendering. User-provided screenshot showed 72 Word Equation and 0 MathType recognized; Word/MathType-specific runtime acceptance remains open.
+- Complex DOCX table/image/chart retention with Office-authored source documents.
+- Camera capture and attachment behavior across actual phone/desktop browsers.
+- Concurrent student sessions, cloud storage, school/class auth and internet exam delivery: not supported by this local desktop release.
+
+ENVIRONMENT LIMITATION
+This build workspace is not Windows and has no installed node_modules, so no Windows EXE is claimed. Use BUILD_FULL_INSTALLER_4_0_0.bat on Windows with Node.js 22 and network access; run its tests and installer, then perform real upgrade acceptance.

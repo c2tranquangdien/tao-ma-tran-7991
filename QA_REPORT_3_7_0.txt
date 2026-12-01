@@ -1,0 +1,62 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.7.0
+Date: 2026-11-30
+
+SCOPE
+- Base desktop: V.3.6.0.
+- Release source: V.3.7.0.
+- Fix subject selectors on Muc luc chuong trinh and YCCĐ; full-width layout; visible folder connectors.
+- Apply exactly four teacher-directed Math mapping groups through workspace migration v4; preserve Math seed JSON.
+- Add SIWC OAuth/PKCE with Google continuation on OpenAI's hosted sign-in when supported by the user's ChatGPT account; keep identity permission and plan-use permission separate.
+- Retain OpenAI/Gemini API-key web search with citations.
+
+AUTOMATED TEST RESULTS
+Command: npm run test:all
+Result: PASS – 21/21 test groups.
+1. Shuffle UI/source library: PASS
+2. Native DOCX shuffle and equation/drawing preservation: PASS
+3. True/False scoring: PASS
+4. Eight-subject curriculum data: PASS (621 TOC / 494 YCCĐ / 1,829 requirements)
+5. Gemini API contract: PASS
+6. Markdown / LaTeX / OMML formatting: PASS
+7. Assessment DOCX workflow: PASS
+8. Question-bank import schema: PASS
+9. Matrix linkage UI: PASS
+10. Workspace save queue: PASS
+11. Bundled curriculum / user-only backup: PASS
+12. App restart and source/shuffled exam library: PASS
+13. Curriculum/YCCĐ structure, 8 subjects and Math-seed invariants: PASS
+14. OpenAI/Gemini web search and citation parsing: PASS
+15. Startup / mathRender regression: PASS
+16. Curriculum tree and bidirectional linkage: PASS
+17. Mục lục/YCCĐ subject selector: PASS
+18. Exact four Math teacher-directed mappings and saved matrix migration: PASS
+19. Sign in with ChatGPT OAuth contract: PASS
+20. Blank legacy selector repair / accessibility / cross-page synchronization: PASS
+21. Folder icons and parent-child connector lines: PASS
+
+JAVASCRIPT SYNTAX
+Command: node --check for all src/*.js, tests/*.js, tools/*.js
+Result: PASS.
+
+DATA INTEGRITY
+- App schema: 1.4.1; subject structure version: 1.8.4.
+- App ID: vn.mathexampro.desktop; NSIS deleteAppDataOnUninstall=false.
+- Math seed: 149 lessons / 73 YCCĐ groups; SHA-256 f7d2f4c86cde541e1c0ac5792a1091fd9d551f70c232c3adb6f9e052c5a0946e unchanged.
+- Seven-subject dataset unchanged from V.3.6.0: 621 TOC items / 494 YCCĐ groups / 1,829 requirements.
+- Math migration v4 applies only to four explicitly directed YCCĐ groups. Other Math groups and the seed JSON are unchanged. Superseded links in those four groups are archived, not active.
+- Other-subject mappings remain candidates for teacher review where not explicitly source-backed; 298/621 lessons remain unclassified in the audit. No 100% teacher-approval claim is made.
+
+NOT YET VERIFIED IN THIS DEVELOPMENT ENVIRONMENT
+- Windows NSIS EXE has not been built here; the authoring environment is Linux.
+- Electron GUI launch and visual dropdown verification must be done on Windows after building this package.
+- Live Sign in with ChatGPT OAuth, Google continuation, and live OpenAI/Gemini API calls were not run with the user's accounts.
+- Word/MathType rendering was not opened in Microsoft Word here.
+- SIWC plan-use eligibility is determined by OpenAI and the actual OAuth token scopes; the implementation cannot guarantee every account/app receives plan-use permission.
+
+BUILD
+- Windows build script: BUILD_FULL_INSTALLER_3_7_0.bat
+- Expected output: release/Phan_Mem_Tao_Ma_Tran_Pro_V3.7.0_Full_Setup.exe
+- Full cumulative installer; retain appId and userData. Back up user data before installing.
+
+RELEASE STATUS
+Source ZIP is prepared after automated checks. Windows installation, OAuth/API live tests, and Word/MathType acceptance remain pending on the user's Windows machine.

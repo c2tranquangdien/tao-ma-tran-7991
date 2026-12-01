@@ -1,0 +1,47 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.4.8
+Date: 2026-11-29
+
+SCOPE
+- Base desktop: 3.4.7 project state.
+- Release: 3.4.8.
+- New source-document library (uploaded original exams, editable naming, saved-source selection).
+- Auto-save each shuffled variant after successful DOCX export.
+- Top-bar Refresh performs a full Electron relaunch after flushing workspace state and checkpointing SQLite.
+- Backup/restore remains available only on the dedicated Sao lưu & cập nhật page.
+- Full cumulative Windows NSIS installer configuration; bundled curriculum assets; user data retained.
+
+AUTOMATED TEST RESULTS
+Command: npm run test:all
+Result: PASS – 12/12 test groups.
+1. Shuffle UI/source library: PASS
+2. Native DOCX shuffle / MathType, OMML, OLE, drawing preservation: PASS
+3. True/False scoring: PASS
+4. Eight-subject curriculum data: PASS
+5. Gemini API contract: PASS
+6. Markdown / LaTeX / OMML formatting: PASS
+7. Assessment DOCX workflow: PASS
+8. Bank import schema: PASS
+9. Matrix UI and bidirectional linkage: PASS
+10. Workspace save queue: PASS
+11. Bundled curriculum / user-only backup: PASS
+12. Full app restart + original/shuffled exam library: PASS
+
+SYNTAX CHECK
+Command: node --check for all src/*.js, tests/*.js, tools/*.js
+Result: PASS – all checked JavaScript files.
+
+PACKAGING METADATA CHECK
+- Desktop package version: 3.4.8
+- UI badge: V.3.4.8
+- App ID: vn.mathexampro.desktop
+- NSIS deleteAppDataOnUninstall: false
+- electron-builder files include src/**/*, assets/**/*, package.json
+- Expected cumulative installer: release/Phan_Mem_Tao_Ma_Tran_Pro_V3.4.8_Full_Setup.exe
+
+NOT YET VERIFIED IN THIS DEVELOPMENT ENVIRONMENT
+- Electron/NSIS dependencies are not installed here; no Windows EXE is claimed as built.
+- No Windows GUI launch/relaunch test was possible in this container.
+- Word desktop verification of exported DOCX, real MathType/Equation documents, and live Gemini/OpenAI API keys remains to be performed on Windows.
+
+RELEASE STATUS
+Source package and Windows full-installer build script are prepared. The user should run BUILD_FULL_INSTALLER_3_4_8.bat on Windows to produce the EXE, then test installation over an older release without installing intermediate versions.

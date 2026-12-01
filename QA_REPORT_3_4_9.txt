@@ -1,0 +1,63 @@
+PHAN MEM TAO MA TRAN PRO – QA REPORT V.3.4.9
+Date: 2026-11-30
+
+SOURCE / DATA SCOPE
+- Base source: V.3.4.8 user-supplied source ZIP.
+- Release: Desktop V.3.4.9.
+- Curriculum scope: eight lower-secondary subjects, grades 6–9.
+- Seven updated official curriculum/YCCD files supplied by user were retained in assets/source-originals/updated-2026-11-30/.
+- Converted table-processing copies retained separately in assets/official-yccd-source/updated-2026-11-30/.
+
+BUNDLED DATA COUNTS
+- subject-curriculum.json: 32 subject-grade catalog combinations.
+- TOC lesson records for seven non-Math subjects: 621.
+- YCCD groups for seven non-Math subjects: 494.
+- Requirement statements: 1,829.
+- Separate Math seed preserved: 149 lessons / 73 YCCD groups.
+- Math seed SHA-256: f48e62f273b192c6384a72fcdc68e6009a9960ee42fff7bf71d8a687fd717e2e.
+- Subject curriculum schema remains 1.4.1; subject structure version: 1.8.2.
+- New YCCD mapping/level/competency suggestions remain review-required; they are not silently promoted to teacher-approved relations.
+
+AUTOMATED TEST RESULTS
+Command: npm run test:all
+Result: PASS – 13/13 test groups (latest run in development workspace).
+1. Shuffle source-library UI: PASS
+2. Native DOCX shuffle / MathType, OMML, OLE and drawing preservation: PASS
+3. True/False scoring: PASS
+4. Subject curriculum parser and data integrity: PASS
+5. Gemini API request contract: PASS (contract/smoke test; not a live private-key call)
+6. Markdown / LaTeX / SVG / DOCX formatting pipeline: PASS
+7. Assessment DOCX workflow: PASS
+8. Question-bank import schema: PASS
+9. Matrix linkage UI: PASS
+10. Workspace save queue: PASS
+11. Bundled curriculum / user-only backup: PASS
+12. Full app restart and source/shuffled exam library: PASS
+13. V.3.4.9 curriculum / UI / AI regression suite: PASS
+
+JAVASCRIPT SYNTAX
+- node --check on modified application JavaScript and test files: PASS.
+- Final source syntax/build-script checks are included in BUILD_FULL_INSTALLER_3_4_9.bat for Windows execution.
+
+PRESERVATION / PACKAGE METADATA
+- package.json desktop version: 3.4.9.
+- UI badge: V.3.4.9.
+- appId: vn.mathexampro.desktop (preserved).
+- NSIS deleteAppDataOnUninstall: false.
+- Electron Builder includes src/**/*, assets/**/* and package.json.
+- Seed Toán file remains byte-identical to the V.3.4.8 baseline hash above.
+- Full cumulative NSIS installer build script: BUILD_FULL_INSTALLER_3_4_9.bat.
+
+NOT VERIFIED IN THIS DEVELOPMENT ENVIRONMENT
+- Electron / electron-builder / Windows runtime were not available; no Windows EXE is claimed as built.
+- No Windows GUI launch, upgrade-install, restart or AppData migration test was performed.
+- DOCX output was not opened in Microsoft Word desktop; actual MathType/Word Equation compatibility requires Windows verification.
+- Gemini/OpenAI live requests using the user's private API key were not executed.
+- Subject-specific parser output is source-derived, but all newly inferred mappings, competency codes and levels still require subject-teacher review. KHTN items without reliable branch evidence remain unstranded for review.
+
+RELEASE STATUS
+- Source ZIP prepared for V.3.4.9.
+- Automated tests passed 13/13 in the development workspace.
+- Run BUILD_FULL_INSTALLER_3_4_9.bat on Windows to create:
+  release\Phan_Mem_Tao_Ma_Tran_Pro_V3.4.9_Full_Setup.exe
+- Before installation, export a user-data backup from the existing application. Install using the same appId; do not uninstall with an option that deletes user data.
