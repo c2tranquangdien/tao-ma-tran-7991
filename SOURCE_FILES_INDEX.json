@@ -1,0 +1,96 @@
+{
+  "updated": "2026-11-30",
+  "documents": [
+    {
+      "subjectId": "cn",
+      "subject": "Công nghệ",
+      "originalDoc": "assets/source-originals/updated-2026-11-30/YCCĐ môn Công nghệ(2).doc",
+      "normalizedDocx": "assets/official-yccd-source/updated-2026-11-30/YCCĐ môn Công nghệ(2).docx",
+      "parsedRows": 34,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "subjectId": "gdcd",
+      "subject": "Giáo dục công dân",
+      "originalDoc": "assets/source-originals/updated-2026-11-30/YCCĐ môn giáo dục công dân(2).doc",
+      "normalizedDocx": "assets/official-yccd-source/updated-2026-11-30/YCCĐ môn giáo dục công dân(2).docx",
+      "parsedRows": 40,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "subjectId": "khtn",
+      "subject": "Khoa học tự nhiên",
+      "originalDoc": "assets/source-originals/updated-2026-11-30/YCCĐ môn Khoa học tự nhiên(2).doc",
+      "normalizedDocx": "assets/official-yccd-source/updated-2026-11-30/YCCĐ môn Khoa học tự nhiên(2).docx",
+      "parsedRows": 126,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "subjectId": "lsdl",
+      "subject": "Lịch sử và Địa lí",
+      "originalDoc": "assets/source-originals/updated-2026-11-30/YCCĐ môn Lịch sử và địa lý(2).doc",
+      "normalizedDocx": "assets/official-yccd-source/updated-2026-11-30/YCCĐ môn Lịch sử và địa lý(2).docx",
+      "parsedRows": 231,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "subjectId": "van",
+      "subject": "Ngữ văn",
+      "originalDoc": "assets/source-originals/updated-2026-11-30/YCCĐ môn Ngữ văn(2).doc",
+      "normalizedDocx": "assets/official-yccd-source/updated-2026-11-30/YCCĐ môn Ngữ văn(2).docx",
+      "parsedRows": 12,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "subjectId": "english",
+      "subject": "Tiếng Anh",
+      "originalDoc": "assets/source-originals/updated-2026-11-30/YCCĐ môn Tiếng anh(2).doc",
+      "normalizedDocx": "assets/official-yccd-source/updated-2026-11-30/YCCĐ môn Tiếng anh(2).docx",
+      "parsedRows": 16,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "subjectId": "tin",
+      "subject": "Tin học",
+      "originalDoc": "assets/source-originals/updated-2026-11-30/YCCĐ môn Tin học(2).doc",
+      "normalizedDocx": "assets/official-yccd-source/updated-2026-11-30/YCCĐ môn Tin học(2).docx",
+      "parsedRows": 35,
+      "grades": [
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}
